@@ -38,7 +38,7 @@ export async function DashboardShell({
   const doctorate = activePortal === "student" && (await getProgramLevel(profile.program_id)) === "doctorate";
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-slate-50">
       <Sidebar
         profile={profile}
         groups={groups}

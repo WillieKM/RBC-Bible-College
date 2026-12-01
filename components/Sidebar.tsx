@@ -91,12 +91,12 @@ export function Sidebar({
     <div className="flex h-full flex-col overflow-hidden">
 
       {/* ── Logo ── */}
-      <div className="flex h-14 shrink-0 items-center gap-3 px-4 border-b border-white/8">
+      <div className="flex h-14 shrink-0 items-center gap-3 px-4 border-b border-slate-200">
         <Link href="/" className="flex items-center gap-2.5 group">
           <Image src="/logo.jpg" alt="RBC" width={30} height={30} className="rounded-full ring-2 ring-gold/40 group-hover:ring-gold transition-all" />
           <div>
             <p className="text-sm font-bold text-gold leading-none">RBC</p>
-            <p className="text-[10px] text-slate-500 leading-none mt-0.5">Bible College</p>
+            <p className="text-[10px] text-slate-400 leading-none mt-0.5">Bible College</p>
           </div>
         </Link>
         <div className="ml-auto flex items-center gap-1">
@@ -105,7 +105,7 @@ export function Sidebar({
             <NotificationBell notifications={notifications} />
           </div>
           {/* Mobile: close drawer */}
-          <button onClick={() => setMobileOpen(false)} className="rounded-lg p-1.5 text-slate-500 hover:text-white hover:bg-white/10 transition-colors lg:hidden">
+          <button onClick={() => setMobileOpen(false)} className="rounded-lg p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors lg:hidden">
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -115,9 +115,9 @@ export function Sidebar({
 
       {/* ── Portal switcher (admin: 3-way; dual-role: 2-way) ── */}
       {isAdmin && activePortal ? (
-        <div className="px-3 pt-3 pb-2 border-b border-white/8">
-          <p className="mb-1.5 px-1 text-[9px] font-bold uppercase tracking-widest text-slate-600">Switch Portal</p>
-          <div className="flex gap-1 rounded-lg bg-white/5 p-1">
+        <div className="px-3 pt-3 pb-2 border-b border-slate-200">
+          <p className="mb-1.5 px-1 text-[9px] font-bold uppercase tracking-widest text-slate-400">Switch Portal</p>
+          <div className="flex gap-1 rounded-lg bg-slate-100 p-1">
             {([
               { portal: "admin" as const,     href: "/admin",     label: "Admin"   },
               { portal: "student" as const,   href: "/student",   label: "Student" },
@@ -129,7 +129,7 @@ export function Sidebar({
                 className={`flex-1 rounded-md py-1.5 text-center text-[11px] font-semibold transition-all duration-150 ${
                   activePortal === portal
                     ? "bg-gold text-ink shadow-sm"
-                    : "text-slate-400 hover:text-white hover:bg-white/10"
+                    : "text-slate-500 hover:text-slate-800 hover:bg-white"
                 }`}
               >
                 {label}
@@ -138,9 +138,9 @@ export function Sidebar({
           </div>
         </div>
       ) : profile.secondary_role && activePortal ? (
-        <div className="px-3 pt-3 pb-2 border-b border-white/8">
-          <p className="mb-1.5 px-1 text-[9px] font-bold uppercase tracking-widest text-slate-600">Switch Portal</p>
-          <div className="flex gap-1 rounded-lg bg-white/5 p-1">
+        <div className="px-3 pt-3 pb-2 border-b border-slate-200">
+          <p className="mb-1.5 px-1 text-[9px] font-bold uppercase tracking-widest text-slate-400">Switch Portal</p>
+          <div className="flex gap-1 rounded-lg bg-slate-100 p-1">
             {([profile.role, profile.secondary_role] as const).map((r) => {
               const href = `/${r}`;
               const label = r === "professor" ? "Prof." : r.charAt(0).toUpperCase() + r.slice(1);
@@ -150,7 +150,7 @@ export function Sidebar({
                   key={r}
                   href={href}
                   className={`flex-1 rounded-md py-1.5 text-center text-[11px] font-semibold transition-all duration-150 ${
-                    isActive ? "bg-gold text-ink shadow-sm" : "text-slate-400 hover:text-white hover:bg-white/10"
+                    isActive ? "bg-gold text-ink shadow-sm" : "text-slate-500 hover:text-slate-800 hover:bg-white"
                   }`}
                 >
                   {label}
@@ -166,7 +166,7 @@ export function Sidebar({
         {groups.map((group, gi) => (
           <div key={gi}>
             {group.label && (
-              <p className="mb-1 ml-2 text-[9px] font-bold uppercase tracking-widest text-slate-600">
+              <p className="mb-1 ml-2 text-[9px] font-bold uppercase tracking-widest text-slate-400">
                 {group.label}
               </p>
             )}
@@ -179,8 +179,8 @@ export function Sidebar({
                       href={link.href}
                       className={`group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all duration-150 ${
                         active
-                          ? "bg-gold/15 text-gold font-semibold"
-                          : "text-slate-400 hover:bg-white/6 hover:text-slate-200 font-medium"
+                          ? "bg-gold/10 text-gold-dark font-semibold"
+                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium"
                       }`}
                     >
                       {active && (
@@ -198,22 +198,22 @@ export function Sidebar({
       </nav>
 
       {/* ── User footer ── */}
-      <div className="shrink-0 border-t border-white/8 p-2">
+      <div className="shrink-0 border-t border-slate-200 p-2">
         <div className="flex items-center gap-2.5 rounded-lg px-2 py-2">
           {profile.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={profile.avatar_url} alt={profile.full_name} className="h-8 w-8 rounded-full object-cover ring-1 ring-gold/30" />
           ) : (
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/20 text-sm font-bold text-gold">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/20 text-sm font-bold text-gold-dark">
               {profile.full_name.charAt(0).toUpperCase()}
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-slate-200 leading-tight">{profile.full_name}</p>
+            <p className="truncate text-sm font-semibold text-slate-800 leading-tight">{profile.full_name}</p>
             <p className="text-[11px] text-slate-500 capitalize leading-tight">{profile.role}</p>
           </div>
           <form action={logout}>
-            <button title="Sign out" className="rounded-lg p-1.5 text-slate-500 hover:text-red-400 hover:bg-white/8 transition-colors">
+            <button title="Sign out" className="rounded-lg p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors">
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
               </svg>
@@ -227,7 +227,7 @@ export function Sidebar({
   return (
     <>
       {/* ── Desktop sidebar (fixed) ── */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 bg-ink shadow-xl lg:flex flex-col">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 bg-white border-r border-slate-200 shadow-sm lg:flex flex-col">
         {sidebarBody}
       </aside>
 
@@ -242,7 +242,7 @@ export function Sidebar({
 
       {/* ── Mobile: slide-in drawer ── */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-ink flex flex-col shadow-2xl lg:hidden transition-transform duration-300 ease-out ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200 flex flex-col shadow-2xl lg:hidden transition-transform duration-300 ease-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -250,10 +250,10 @@ export function Sidebar({
       </aside>
 
       {/* ── Mobile top bar ── */}
-      <header className="fixed top-0 left-0 right-0 z-30 flex h-14 items-center justify-between bg-ink px-4 shadow-sm lg:hidden">
+      <header className="fixed top-0 left-0 right-0 z-30 flex h-14 items-center justify-between bg-white border-b border-slate-200 px-4 shadow-sm lg:hidden">
         <button
           onClick={() => setMobileOpen(true)}
-          className="rounded-lg p-2 text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+          className="rounded-lg p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
         >
           <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
